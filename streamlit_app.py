@@ -43,7 +43,7 @@ INDICATORS = {
     "2Y Treasury": dict(id="DGS2", units="lin", dec=2, suffix="%", better=None),
     "10Y Treasury": dict(id="DGS10", units="lin", dec=2, suffix="%", better=None),
     "10Y-2Y spread": dict(id="T10Y2Y", units="lin", dec=2, suffix="%", better=None),
-    "Real GDP growth": dict(id="A191RL1Q225SBAR", units="lin", dec=1, suffix="%", better="up"),
+    "Real GDP growth": dict(id="A191RL1Q225SBEA", units="lin", dec=1, suffix="%", better="up"),
     "Retail sales (YoY)": dict(id="RSAFS", units="pc1", dec=1, suffix="%", better="up"),
     "Industrial production (YoY)": dict(id="INDPRO", units="pc1", dec=1, suffix="%", better="up"),
 }
