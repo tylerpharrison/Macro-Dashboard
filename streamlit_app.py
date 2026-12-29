@@ -526,7 +526,7 @@ def chart_beveridge(data, start):
     fig = go.Figure(go.Scatter(
         x=df["u"], y=df["v"], mode="lines+markers+text", text=labels, textposition="top right",
         line=dict(color="#b8c4d0", width=1), customdata=[f"{d:%b %Y}" for d in df.index],
-        marker=dict(size=7, color=list(range(len(df))), colorscale=[[0, "#b9d6f7"], [1, "#0b3a75"]]),
+        marker=dict(size=7, color=list(range(len(df))), colorscale=[[0, "#9db4cc"], [0.5, "#257de0"], [1, "#f47230"]]),
         hovertemplate="%{customdata}: unemployment %{x:.1f}%, openings %{y:.1f}%<extra></extra>"))
     return base_layout(fig, showlegend=False, xaxis_title="Unemployment rate, %", yaxis_title="Job openings rate, %")
 
@@ -606,14 +606,14 @@ def chart_dots(data, start):
         hi, lo = sep_years(data["SEP fed funds high"]), sep_years(data["SEP fed funds low"])
         years = [y for y in mid if y in hi and y in lo]
         fig.add_bar(x=years, y=[hi[y] - lo[y] for y in years], base=[lo[y] for y in years], width=0.35,
-                    name="Range of officials' views", marker_color="#b9d6f7",
+                    name="Range of officials' views", marker_color="rgba(37,125,224,0.35)",
                     customdata=[[lo[y], hi[y]] for y in years],
                     hovertemplate="Range: %{customdata[0]:.2f}% to %{customdata[1]:.2f}%<extra></extra>")
     if "SEP fed funds longer run" in data:
         mid["Longer run (r*)"] = data["SEP fed funds longer run"].iloc[-1]
     fig.add_scatter(x=list(mid), y=list(mid.values()), name="Median", mode="markers+text",
                     text=[f"{v:.2f}%" for v in mid.values()], textposition="top center",
-                    marker=dict(color="#0b3a75", size=11), hovertemplate="Median: %{y:.2f}%<extra></extra>")
+                    marker=dict(color="#f47230", size=11), hovertemplate="Median: %{y:.2f}%<extra></extra>")
     return base_layout(fig, xaxis=dict(type="category"))
 
 
