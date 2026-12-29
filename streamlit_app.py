@@ -249,6 +249,7 @@ STOCKS = {
     "AMKR": "Amkor",
     "AMZN": "Amazon",
     "ANET": "Arista Networks",
+    "ANT": "Anthropic",
     "ARM": "Arm",
     "ASML": "ASML",
     "ASX": "ASE Technology",
